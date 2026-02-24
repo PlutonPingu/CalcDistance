@@ -3,6 +3,7 @@ using CalcDistance.Services;
 using Npgsql;
 using ModelsLocation = CalcDistance.Models.Location;
 using ModelsCar = CalcDistance.Models.Car;
+using System.ComponentModel;
 namespace CalcDistance
 {
     public partial class MainPage : ContentPage
@@ -38,9 +39,6 @@ namespace CalcDistance
             catch (Exception ex) // Fånga eventuella fel som kan uppstå under dataladdningen
             {
                 await DisplayAlertAsync("Error", $"Failed to load data: {ex.Message}", "OK");
-
-
-
             }
         }
        
@@ -51,9 +49,8 @@ namespace CalcDistance
             return degrees * Math.PI / 180;
         }
             
-        static double CalculateDistance(double lat1, double lon1, double lat2, double lon2)
+        static double CalculateDistance(double lat1, double lon1, double lat2, double lon2)      
         { 
-
 
             double rlat1 = ToRadians(lat1);
             double rlat2 = ToRadians(lat2);
@@ -96,8 +93,6 @@ namespace CalcDistance
                 return;
             }
 
-
-
             //Hämta kordinater från pickers
             double fromLat = SelectedFromLocation.lat;
             double fromLon = SelectedFromLocation.lng;
@@ -118,20 +113,36 @@ namespace CalcDistance
             CostLabel.Text = $"Total bränslekostnad: {totalCost:F2} kr";
 
         }
+        private void OnCarChanged(object sender, EventArgs e)
+        {
+            if (PickerCar.SelectedItem is ModelsCar selectedCar)
+            {
 
+                //Byt bild när du byter bil
+                string brand = selectedCar.brand?.ToLower() ?? "";
 
+                // Bild baserat på bil
+                string imageName = brand switch
+                {
+                    "volvo v60" => "v60.png",
+                    "volkswagen passat" => "passat.png",
+                    "polestar" => "polestar.png",
+                    "renault clio" => "clio.png",
+                    "subaru outback" => "outback.png",
+                    _ => "carr.svg"
 
+                };
 
+                //uppdatera bilden i UI
+                CarImage.Source = imageName;
 
+                //Uppdatera bilprofilen
+                CarBrandLabel.Text = selectedCar.brand;
+                CarFuelTypeLabel.Text = $"Bränsletyp: {selectedCar.fuel_type}";
+                CarConsumptionLabel.Text = $"Förbrukning: {selectedCar.consumption} l/mil";
+
+                CarProfile.IsVisible = true;
+            }
+        }
     }
-}   
-
-
-
-
-
-
-                
-          
-
- 
+}

@@ -17,38 +17,82 @@
 
                 <Grid ColumnDefinitions="*,Auto,*">
 
-                    <Picker x:Name="FromPicker" Title ="Från" Grid.Column="0"/>
+                    <Picker x:Name="FromPicker" Title ="Från" Grid.Column="0"
+                            TextColor="black"/>
 
                     <Image Source="arrow.svg" Aspect="AspectFit" HeightRequest="50" Grid.Column="1" />
 
-                    <Picker x:Name="ToPicker" Title="Till" Grid.Column="2" />
+                    <Picker x:Name="ToPicker" Title="Till" Grid.Column="2"
+                            TextColor="black"/>
 
                 </Grid>
 
+                <!--Dynamisk Bild -->
                 <Image
+                    x:Name="CarImage"
                     Source="carr.svg"
-                    HeightRequest="110"
+                    HeightRequest="150"
                     Aspect="AspectFit"
-                    SemanticProperties.Description="Picture of the car" />
+                    SemanticProperties.Description="Picture of the car" 
+                    HorizontalOptions="Center"/>
+
+                <VerticalStackLayout 
+                   x:Name="CarProfile"             
+                   IsVisible="False"              
+                   Spacing="4"                 
+                   HorizontalOptions="Center">
+
+                    <Label 
+                        x:Name="CarBrandLabel"
+                        FontSize="18" 
+                        FontAttributes="Bold"
+                        TextColor="black"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        x:Name="CarFuelTypeLabel"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        x:Name="CarConsumptionLabel"
+                        FontSize="14"
+                        TextColor="Black"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+
 
                 <Label
                     Text="Ange fordon"
                     Style="{StaticResource SubHeadline}"
-                    SemanticProperties.HeadingLevel="Level1" />
+                    SemanticProperties.HeadingLevel="Level1"
+                    TextColor="black"/>
 
 
-                <Picker x:Name="PickerCar" Title="Välj Fordon"/>
+                <Picker x:Name="PickerCar" 
+                        Title="Välj Fordon"
+                        SelectedIndexChanged="OnCarChanged"/>
 
-               
 
 
-                <!-- Bensinpris -->
+                <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                    <Image Source="fuelpump.svg" 
+                           WidthRequest="28" 
+                           HeightRequest="28" 
+                           VerticalOptions="Center" />
+                    
+                    <!-- Bensinpris -->
                 <Entry x:Name="FuelPriceEntry" 
                        Placeholder="Ange bensinpris (kr/liter)" 
                        PlaceholderColor="black"
                        TextColor="black"
                        FontAttributes="Bold"
-                       Keyboard="Numeric" />
+                       Keyboard="Numeric"
+                       HorizontalOptions="FillAndExpand"/>
+                </HorizontalStackLayout>
                 
                 <!-- Knapp för beräkning -->
                 
