@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CalcDistance.MainPage">
+    <Grid>
+        <ScrollView BackgroundColor="LightBlue">
+
+            <VerticalStackLayout
+                Padding="30,0"
+                Spacing="25">
+
+
+                <Label
+                    Text="Vart ska du resa?"
+                    Style="{StaticResource Headline}"
+                    SemanticProperties.HeadingLevel="Level1" />
+
+                <Grid ColumnDefinitions="*,Auto,*">
+
+                    <Picker x:Name="FromPicker" Grid.Column="0" />
+
+                    <Image Source="arrow.svg" Aspect="AspectFit" HeightRequest="50" Grid.Column="1" />
+
+                    <Picker x:Name="ToPicker" Grid.Column="2" />
+
+                </Grid>
+
+                <Image
+                    Source="carr.svg"
+                    HeightRequest="110"
+                    Aspect="AspectFit"
+                    SemanticProperties.Description="Picture of the car" />
+
+                <Label
+                    Text="Ange fordon"
+                    Style="{StaticResource SubHeadline}"
+                    SemanticProperties.HeadingLevel="Level1" />
+
+
+                <Picker x:Name="PickerCar" />
+
+                <!--<Button
+                    x:Name="CalculateBtn"
+                    Text="Calculate" 
+                    SemanticProperties.Hint="Calculates distance and consumption"
+                    Clicked="CalculateBtn_Clicked"
+                    HorizontalOptions="Fill" />-->
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+    
+
+
+
+
+
+</ContentPage>
