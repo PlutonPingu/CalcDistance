@@ -5,23 +5,23 @@
     <Grid>
         <ScrollView BackgroundColor="LightBlue">
 
-            <VerticalStackLayout
+            <VerticalStackLayout 
                 Padding="30,0"
                 Spacing="25">
 
 
-                <Label
+                <Label 
                     Text="Vart ska du resa?"
                     Style="{StaticResource Headline}"
                     SemanticProperties.HeadingLevel="Level1" />
 
                 <Grid ColumnDefinitions="*,Auto,*">
 
-                    <Picker x:Name="FromPicker" Grid.Column="0" />
+                    <Picker x:Name="FromPicker" Title ="Från" Grid.Column="0"/>
 
                     <Image Source="arrow.svg" Aspect="AspectFit" HeightRequest="50" Grid.Column="1" />
 
-                    <Picker x:Name="ToPicker" Grid.Column="2" />
+                    <Picker x:Name="ToPicker" Title="Till" Grid.Column="2" />
 
                 </Grid>
 
@@ -37,14 +37,29 @@
                     SemanticProperties.HeadingLevel="Level1" />
 
 
-                <Picker x:Name="PickerCar" />
+                <Picker x:Name="PickerCar" Title="Välj Fordon"/>
 
-                <!--<Button
-                    x:Name="CalculateBtn"
-                    Text="Calculate" 
-                    SemanticProperties.Hint="Calculates distance and consumption"
-                    Clicked="CalculateBtn_Clicked"
-                    HorizontalOptions="Fill" />-->
+               
+
+
+                <!-- Bensinpris -->
+                <Entry x:Name="FuelPriceEntry" 
+                       Placeholder="Ange bensinpris (kr/liter)" 
+                       PlaceholderColor="black"
+                       TextColor="black"
+                       FontAttributes="Bold"
+                       Keyboard="Numeric" />
+                
+                <!-- Knapp för beräkning -->
+                
+                <Button Text="Beräkna kostnad" Clicked="OnCalculateFuelCostClicked" />
+                
+                <!-- Resultat -->
+                <Label x:Name="DistanceLabel" FontSize="18" TextColor="Black" />
+                <Label x:Name="CostLabel" FontSize="18" TextColor="Black" />
+
+            
+
 
             </VerticalStackLayout>
 

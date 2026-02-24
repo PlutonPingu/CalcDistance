@@ -8,9 +8,13 @@ namespace CalcDistance
     public partial class MainPage : ContentPage
     {
 
-        private readonly DataAccess _db = new DataAccess();
-        private List<ModelsLocation> _locations = new();
-        private List<ModelsCar> _Car = new();
+        private readonly DataAccess _db = new DataAccess(); // Skapa en instans av DataAccess-klassen
+        private List<ModelsLocation> _locations = new();    //Lista för att lagra platser       
+        private List<ModelsCar> _Car = new();               //Lista för att lagra bilar
+
+        private ModelsLocation SelectedFromLocation => FromPicker.SelectedItem as ModelsLocation; 
+        private ModelsLocation SelectedToLocation => ToPicker.SelectedItem as ModelsLocation;
+        private ModelsCar SelectedCar => PickerCar.SelectedItem as ModelsCar;
 
         public MainPage()
         {
@@ -18,12 +22,12 @@ namespace CalcDistance
             LoadData();
 
         }
-        private async void LoadData()
+        private async void LoadData() // Asynkron metod för att ladda data från databasen
         {
             try
             {
-                _locations = await _db.GetLocationsAsync();
-                _Car = await _db.GetVehiclesAsync();
+                _locations = await _db.GetLocationsAsync(); // Hämta platser från databasen och lagra i listan
+                _Car = await _db.GetVehiclesAsync();        // Hämta bilar från databasen och lagra i listan
 
                 FromPicker.ItemsSource = _locations;
                 ToPicker.ItemsSource = _locations;
@@ -31,7 +35,7 @@ namespace CalcDistance
 
 
             }
-            catch (Exception ex)
+            catch (Exception ex) // Fånga eventuella fel som kan uppstå under dataladdningen
             {
                 await DisplayAlertAsync("Error", $"Failed to load data: {ex.Message}", "OK");
 
@@ -39,8 +43,92 @@ namespace CalcDistance
 
             }
         }
+       
+        
+
+        static double ToRadians(double degrees)
+        {
+            return degrees * Math.PI / 180;
+        }
+            
+        static double CalculateDistance(double lat1, double lon1, double lat2, double lon2)
+        { 
+
+
+            double rlat1 = ToRadians(lat1);
+            double rlat2 = ToRadians(lat2);
+            double rlon1 = ToRadians(lon1);
+            double rlon2 = ToRadians(lon2);
+
+            double distance = 6371 * Math.Acos(
+                Math.Cos(rlat1) *
+                Math.Cos(rlat2) *
+                Math.Cos(rlon2 - rlon1) +
+                Math.Sin(rlat1) *
+                Math.Sin(rlat2)
+            );
+            return distance;
+        }
+        static double CalculateFuelCost(double distanceKm, double consumptionPerMil, double fuelPrice)
+        {
+            double distanceMil = distanceKm / 10; 
+            return distanceMil * consumptionPerMil * fuelPrice;
+        }
+
+        private void OnCalculateFuelCostClicked(object sender, EventArgs e)
+        // 1. Hämta bensinpris
+        {
+            if (!double.TryParse(FuelPriceEntry.Text, out double fuelPrice))
+            {
+                CostLabel.Text = "Ogiltigt bensinpris."; 
+                return;
+            }
+
+            if (SelectedFromLocation == null || SelectedToLocation == null)
+            {
+                CostLabel.Text = "Vänligen välj både start och slutdestination.";
+                return;
+            }
+
+            if (SelectedCar == null)
+            {
+                CostLabel.Text = "Vänligen välj en bil.";
+                return;
+            }
+
+
+
+            //Hämta kordinater från pickers
+            double fromLat = SelectedFromLocation.lat;
+            double fromLon = SelectedFromLocation.lng;
+            double toLat = SelectedToLocation.lat;
+            double toLon = SelectedToLocation.lng;
+
+            //beräkna avstånd
+            double distanceKm = CalculateDistance(fromLat, fromLon, toLat, toLon);
+
+            //Hämta bilens förbrukning
+            double consumption = SelectedCar.consumption; // t.ex. 0.67
+
+            //Beräkna kostnad 
+            double totalCost = CalculateFuelCost(distanceKm, consumption, fuelPrice);
+
+            // 6. Visa resultat
+            DistanceLabel.Text = $"Avstånd: {distanceKm:F1} km"; 
+            CostLabel.Text = $"Total bränslekostnad: {totalCost:F2} kr";
+
+        }
+
+
+
+
+
     }
-}
+}   
+
+
+
+
 
 
                 

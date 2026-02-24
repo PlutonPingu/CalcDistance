@@ -4,7 +4,7 @@ using System.Text;
 
 namespace CalcDistance.Models
 {
-     public class Location
+     public class Location // Modellklass för att representera en plats med namn, latitud och longitud
     {
         public string name { get; set; } = "";
         public double lat { get; set; }
