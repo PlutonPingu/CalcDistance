@@ -129,7 +129,7 @@ namespace CalcDistance
                     "polestar" => "polestar.png",
                     "renault clio" => "clio.png",
                     "subaru outback" => "outback.png",
-                    _ => "carr.svg"
+                    _ => "garage.svg"
 
                 };
 
@@ -139,7 +139,17 @@ namespace CalcDistance
                 //Uppdatera bilprofilen
                 CarBrandLabel.Text = selectedCar.brand;
                 CarFuelTypeLabel.Text = $"Bränsletyp: {selectedCar.fuel_type}";
-                CarConsumptionLabel.Text = $"Förbrukning: {selectedCar.consumption} l/mil";
+                CarConsumptionLabel.Text = $"Förbrukning: {selectedCar.DisplayConsumption}";
+
+                //Ändrar placeholders beroende på Liter eller kWh
+                if (selectedCar.brand.Contains("Polestar", StringComparison.OrdinalIgnoreCase))
+                {
+                    FuelPriceEntry.Placeholder = "Ange pris per kWh";
+                }
+                else 
+                {
+                    FuelPriceEntry.Placeholder = "Ange bränslepris (kr/Liter)";
+                }
 
                 CarProfile.IsVisible = true;
             }

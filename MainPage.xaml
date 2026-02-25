@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CalcDistance.MainPage">
     <Grid>
-        <ScrollView BackgroundColor="LightBlue">
+        <ScrollView BackgroundColor="LightSlateGray">
 
             <VerticalStackLayout 
                 Padding="30,0"
@@ -11,7 +11,7 @@
 
 
                 <Label 
-                    Text="Vart ska du resa?"
+                    Text="Reseräknare"
                     Style="{StaticResource Headline}"
                     SemanticProperties.HeadingLevel="Level1" />
 
@@ -30,7 +30,7 @@
                 <!--Dynamisk Bild -->
                 <Image
                     x:Name="CarImage"
-                    Source="carr.svg"
+                    Source="garage.svg"
                     HeightRequest="150"
                     Aspect="AspectFit"
                     SemanticProperties.Description="Picture of the car" 
@@ -79,7 +79,7 @@
 
 
                 <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
-                    <Image Source="fuelpump.svg" 
+                    <Image Source="pump.svg" 
                            WidthRequest="28" 
                            HeightRequest="28" 
                            VerticalOptions="Center" />
